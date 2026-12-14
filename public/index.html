@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7e1e1">
+  <title>Thiệp Mời Cưới</title>
+  <meta property="og:title" content="Thiệp Mời Cưới">
+  <meta property="og:description" content="Trân trọng kính mời bạn đến chung vui cùng chúng mình">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap&subset=vietnamese" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <!-- Lớp hoa rơi -->
+  <div class="petals" aria-hidden="true"></div>
+
+  <!-- Màn mở thiệp -->
+  <div id="cover" class="cover">
+    <div class="cover-card">
+      <div class="cover-flower" aria-hidden="true">❀</div>
+      <p class="eyebrow">Thiệp Mời Cưới</p>
+      <h1 class="script cover-names"><span data-f="groomName"></span><br><span class="amp">&amp;</span><br><span data-f="brideName"></span></h1>
+      <p class="cover-to" id="coverTo"></p>
+      <button id="openBtn" class="btn btn-primary">Mở thiệp</button>
+    </div>
+  </div>
+
+  <main id="app" class="app" hidden>
+    <!-- 1. Tiêu đề + tên + ảnh cưới -->
+    <section class="hero section">
+      <p class="eyebrow reveal" data-f="title"></p>
+      <h1 class="script hero-names reveal">
+        <span data-f="groomName"></span>
+        <span class="amp">&amp;</span>
+        <span data-f="brideName"></span>
+      </h1>
+      <p class="hero-date reveal" id="heroDate"></p>
+      <figure class="arch reveal">
+        <div class="img-ph" id="coverPhoto"></div>
+      </figure>
+      <p class="quote reveal" data-f="introQuote"></p>
+    </section>
+
+    <!-- 2. Thông tin nhà trai / nhà gái -->
+    <section class="section families">
+      <!-- Lưới 3 cột: nhà trai | ♥ | nhà gái — mỗi loại thông tin nằm trên cùng một hàng -->
+      <div class="family-grid reveal" id="families"></div>
+    </section>
+
+    <!-- 3. Thông báo + lời mời cá nhân hóa + địa điểm -->
+    <section class="section announce">
+      <p class="label reveal">Trân trọng thông báo lễ thành hôn của</p>
+      <h2 class="script couple reveal"><span data-f="groomName"></span> <span class="amp">&amp;</span> <span data-f="brideName"></span></h2>
+      <div class="invite-box reveal">
+        <p class="label">Thân mời</p>
+        <p class="guest-name" id="guestName">Quý khách</p>
+        <p class="label">tới dự bữa tiệc mừng <strong id="ceremonyName"></strong> được tổ chức tại</p>
+      </div>
+      <div class="venue reveal">
+        <h3 id="venuePlace"></h3>
+        <p id="venueAddress" class="muted"></p>
+        <div class="when">
+          <div class="when-time" id="venueTime"></div>
+          <div class="when-date" id="venueDate"></div>
+          <div class="muted small" data-f="lunarDate"></div>
+        </div>
+        <div class="map-wrap"><iframe id="mapFrame" title="Bản đồ" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+        <a id="mapBtn" class="btn btn-outline" target="_blank" rel="noopener">📍 Chỉ đường</a>
+      </div>
+      <div class="countdown reveal" id="countdown"></div>
+    </section>
+
+    <!-- 4. Thông điệp + ảnh cưới -->
+    <section class="section stories">
+      <h2 class="section-title reveal" data-f="messagesTitle"></h2>
+      <div id="storyList"></div>
+    </section>
+
+    <!-- 5. Timeline -->
+    <section class="section timeline-sec">
+      <h2 class="section-title reveal">Lịch Trình Tiệc Cưới</h2>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <!-- 6. Xác nhận tham dự -->
+    <section class="section rsvp" id="rsvpSec">
+      <h2 class="section-title reveal">Xác Nhận Tham Dự</h2>
+      <form id="rsvpForm" class="card-form reveal">
+        <p class="muted center" id="rsvpHint">Bạn sẽ đến chung vui cùng chúng mình chứ?</p>
+        <div class="choice">
+          <label><input type="radio" name="attending" value="yes" checked><span>Chắc chắn rồi! 🥂</span></label>
+          <label><input type="radio" name="attending" value="no"><span>Tiếc quá, mình bận 😢</span></label>
+        </div>
+        <label class="field" id="countField">
+          <span>Số người tham dự</span>
+          <div class="stepper">
+            <button type="button" data-step="-1" aria-label="Giảm">−</button>
+            <input type="number" name="count" min="1" max="20" value="1" inputmode="numeric">
+            <button type="button" data-step="1" aria-label="Tăng">+</button>
+          </div>
+        </label>
+        <label class="field"><span>Ghi chú (không bắt buộc)</span><input name="note" maxlength="500" placeholder="Ví dụ: mình đi cùng bé nhỏ"></label>
+        <button class="btn btn-primary" type="submit">Gửi xác nhận</button>
+        <p class="form-msg" id="rsvpMsg" role="status"></p>
+      </form>
+      <p class="muted center reveal" id="rsvpNoGuest" hidden>Vui lòng mở thiệp bằng đường link cá nhân bạn nhận được để xác nhận tham dự.</p>
+    </section>
+
+    <!-- 7. Lời chúc + thả tim -->
+    <section class="section wishes">
+      <h2 class="section-title reveal">Gửi Lời Chúc</h2>
+      <form id="wishForm" class="card-form reveal">
+        <label class="field"><span>Tên của bạn</span><input name="name" maxlength="80" required></label>
+        <label class="field"><span>Lời chúc</span><textarea name="message" rows="3" maxlength="1000" required placeholder="Chúc hai bạn trăm năm hạnh phúc..."></textarea></label>
+        <div class="wish-actions">
+          <button class="btn btn-primary" type="submit">Gửi lời chúc</button>
+          <button class="btn btn-heart" type="button" id="heartInline">❤ <span class="heart-count">0</span></button>
+        </div>
+        <p class="form-msg" id="wishMsg" role="status"></p>
+      </form>
+      <button class="btn btn-outline wish-toggle" type="button" id="wishToggle" aria-expanded="false">Xem tất cả lời chúc</button>
+      <div class="wish-list" id="wishList" hidden></div>
+    </section>
+
+    <!-- 8. Mã QR mừng cưới -->
+    <section class="section gifts">
+      <h2 class="section-title reveal">Hộp Mừng Cưới</h2>
+      <p class="muted center reveal">Gửi lời chúc phúc qua mã QR nếu bạn không thể đến chung vui</p>
+      <div class="qr-grid">
+        <div class="qr-card reveal" id="qrGroom"></div>
+        <div class="qr-card reveal" id="qrBride"></div>
+      </div>
+    </section>
+
+    <footer class="section thanks">
+      <p class="script big">Thank you</p>
+      <p class="reveal" data-f="thankYou"></p>
+      <p class="script couple-sm"><span data-f="groomName"></span> &amp; <span data-f="brideName"></span></p>
+    </footer>
+  </main>
+
+  <!-- Hình trái tim dạng bong bóng xà phòng, dùng chung cho mọi bong bóng lời chúc -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <defs>
+      <radialGradient id="hbFill" cx="50%" cy="42%" r="62%">
+        <stop offset="0" stop-color="#fff" stop-opacity=".22"/>
+        <stop offset=".55" stop-color="#fff" stop-opacity=".30"/>
+        <stop offset=".8" stop-color="#bfe3e8" stop-opacity=".38"/>
+        <stop offset="1" stop-color="#f4b9c6" stop-opacity=".55"/>
+      </radialGradient>
+      <linearGradient id="hbRim" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#f7c8d2"/>
+        <stop offset=".3" stop-color="#fbe7c6"/>
+        <stop offset=".5" stop-color="#cdebd8"/>
+        <stop offset=".7" stop-color="#bfe3e8"/>
+        <stop offset="1" stop-color="#d9d0f2"/>
+      </linearGradient>
+      <symbol id="heartBubble" viewBox="0 0 100 90">
+        <path d="M50 86 C22 67 3 50 3 28 C3 12 15 3 29 3 C39 3 46 9 50 17 C54 9 61 3 71 3 C85 3 97 12 97 28 C97 50 78 67 50 86 Z"
+              fill="url(#hbFill)" stroke="url(#hbRim)" stroke-width="2.4" stroke-linejoin="round"/>
+        <path d="M50 82 C25 64 7 48 7 29 C7 15 17 7 29 7 C38 7 45 12 50 21 C55 12 62 7 71 7 C83 7 93 15 93 29 C93 48 75 64 50 82 Z"
+              fill="none" stroke="#fff" stroke-opacity=".75" stroke-width="1.2"/>
+        <ellipse cx="25" cy="18" rx="9" ry="5" transform="rotate(-30 25 18)" fill="#fff" fill-opacity=".9"/>
+        <circle cx="38" cy="12" r="2" fill="#fff" fill-opacity=".8"/>
+        <ellipse cx="74" cy="56" rx="4" ry="2" transform="rotate(-40 74 56)" fill="#fff" fill-opacity=".5"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- Lớp bong bóng lời chúc bay trên toàn thiệp (không bắt sự kiện chạm) -->
+  <div class="bubble-layer" id="bubbleLayer" aria-hidden="true"></div>
+
+  <!-- Nút nổi -->
+  <div class="fabs" id="fabs" hidden>
+    <button class="fab" id="bubbleBtn" aria-pressed="true" aria-label="Bật/tắt bong bóng lời chúc" title="Bong bóng lời chúc">💬</button>
+    <button class="fab" id="musicBtn" aria-label="Bật/tắt nhạc" title="Nhạc nền">♫</button>
+    <button class="fab fab-heart" id="heartBtn" aria-label="Thả tim" title="Thả tim cho cô dâu chú rể">❤<span class="heart-count badge">0</span></button>
+  </div>
+  <audio id="bgm" loop preload="auto"></audio>
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="/js/card.js"></script>
+</body>
+</html>
