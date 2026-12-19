@@ -98,6 +98,10 @@
     const vt = parseDate(v.time) || wd;
     $('#venueTime').textContent = vt ? fmtTime(vt) : '';
     $('#venueDate').textContent = vt ? fmtLong(vt) : '';
+    // Âm lịch: mỗi bên có ô riêng, thiệp bên nào chỉ hiện ô của bên đó
+    const lunar = (data.side === 'bride' ? s.lunarDateBride : s.lunarDateGroom) || '';
+    $('#lunarDate').textContent = lunar;
+    $('#lunarDate').hidden = !lunar.trim();
     $('#mapFrame').src = mapSrc(v);
     $('#mapBtn').href = mapHref(v);
     startCountdown(vt);

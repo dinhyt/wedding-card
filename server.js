@@ -37,7 +37,8 @@ function defaultDb() {
       weddingDate: '2026-12-20T11:00',
       heroDateFrom: '',   // ngày đầu thiệp "từ ngày" (YYYY-MM-DD) — để trống: tự lấy ngày tiệc sớm nhất
       heroDateTo: '',     // "đến ngày" — để trống: tự lấy ngày tiệc muộn nhất
-      lunarDate: '(Tức ngày 01 tháng 11 năm Bính Ngọ)',
+      lunarDateGroom: '',  // ngày âm lịch chỉ hiện trên thiệp nhà trai (để trống = không hiện)
+      lunarDateBride: '',  // ngày âm lịch chỉ hiện trên thiệp nhà gái (để trống = không hiện)
       introQuote: 'Hôn nhân là chuyện cả đời — yêu người vừa ý, cưới người mình thương.',
       groomFamily: {
         label: 'Nhà Trai',
@@ -94,6 +95,11 @@ let db;
 function loadDb() {
   try {
     db = JSON.parse(fs.readFileSync(DB_FILE, 'utf8'));
+    // chuyển ô âm lịch cũ (một ô chung) sang ô của nhà trai, để không mất dữ liệu đã nhập
+    if (db.settings && 'lunarDate' in db.settings) {
+      if (db.settings.lunarDateGroom === undefined) db.settings.lunarDateGroom = db.settings.lunarDate;
+      delete db.settings.lunarDate;
+    }
     // bổ sung trường mới nếu file cũ thiếu
     const d = defaultDb();
     db.settings = deepMerge(d.settings, db.settings || {});
